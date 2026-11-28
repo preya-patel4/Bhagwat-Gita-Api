@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gita AI — Your Personal Spiritual Companion</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="py-1 px-3 bg-dark text-white d-flex justify-content-between align-items-center flex-wrap small">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark fw-bold">ॐ श्रीपरमात्मने नमः</span>
+      <span class="d-none d-md-inline text-light">AI-Powered Conversational Wisdom from the Bhagavad Gita</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-warning py-0 px-2 ambient-sound-toggle">
+        <i class="bi bi-music-note-beamed"></i> Play Om Drone
+      </button>
+      <button class="btn btn-sm text-white py-0 px-2 theme-toggle-btn" title="Toggle Dark/Light Mode">
+        <i class="bi bi-moon-stars-fill theme-toggle-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+    <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-xl custom-navbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand" href="index.html">
+        <span class="om-icon">ॐ</span>
+        <span>Bhagavad Gita</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+        <ul class="navbar-nav mb-2 mb-xl-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="chapters.html" id="chaptersDropdown" data-bs-toggle="dropdown">
+              <i class="bi bi-book"></i>
+              <span>Chapters</span>
+            </a>
+            <ul class="dropdown-menu navbar-chapters-dropdown shadow-lg border-0" style="max-height: 400px; overflow-y: auto; min-width: 280px;"></ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="chapters.html"><i class="bi bi-grid-3x3-gap"></i><span>All Chapters</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="quote.html"><i class="bi bi-quote"></i><span>Quotes</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutGita.html"><i class="bi bi-info-circle"></i><span>About Gita</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="GitaAi.html"><i class="bi bi-stars text-warning"></i><span>Gita AI</span><span class="badge-ai-pill">AI</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="Donate.html"><i class="bi bi-heart-fill text-danger"></i><span>Donate</span></a></li>
+        </ul>
+
+        <div class="navbar-controls-right">
+          <div class="navbar-search-wrapper">
+            <i class="bi bi-search search-icon-inside"></i>
+            <input class="form-control global-search-input" type="search" placeholder="Search verses or topics..." readonly style="cursor: pointer;" />
+          </div>
+          <a href="GitaAi.html" class="btn-ask-krishna">
+            <i class="bi bi-chat-quote-fill"></i>
+            <span>Ask Krishna</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Interactive AI Chat Interface -->
+  <div class="container my-4">
+    <div class="ai-chat-interface shadow-lg">
+      <!-- Chat Header -->
+      <div class="ai-chat-header">
+        <div class="d-flex align-items-center gap-3">
+          <div class="om-icon bg-warning text-dark">ॐ</div>
+          <div>
+            <h5 class="mb-0 fw-bold">Gita AI — Sri Krishna's Counsel</h5>
+            <small class="opacity-75">Trained on 700 verses, Sanskrit commentaries & ancient psychology</small>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-light" onclick="clearChat()" title="Reset Conversation">
+            <i class="bi bi-trash3"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Suggested Question Chips Bar -->
+      <div class="p-2 bg-light border-bottom d-flex gap-2 overflow-x-auto text-nowrap">
+        <span class="small text-muted py-1 ps-2">Prompts:</span>
+        <button class="ai-prompt-suggestion-chip" onclick="askPreset('How do I stop overthinking and anxiety?')">
+          Overthinking & Anxiety
+        </button>
+        <button class="ai-prompt-suggestion-chip" onclick="askPreset('What is the true meaning of karma?')">
+          True Meaning of Karma
+        </button>
+        <button class="ai-prompt-suggestion-chip" onclick="askPreset('How can I overcome anger and frustration?')">
+          Conquer Anger
+        </button>
+        <button class="ai-prompt-suggestion-chip" onclick="askPreset('How to find my true life purpose and Svadharma?')">
+          Find Life Purpose
+        </button>
+        <button class="ai-prompt-suggestion-chip" onclick="askPreset('How to master the restless mind?')">
+          Focus Restless Mind
+        </button>
+        <button class="ai-prompt-suggestion-chip" onclick="askPreset('How to deal with grief and the loss of a loved one?')">
+          Healing Grief
+        </button>
+      </div>
+
+      <!-- Messages Stream -->
+      <div class="ai-chat-messages" id="chatMessages">
+        <div class="ai-msg bot">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="badge bg-warning text-dark">Lord Sri Krishna</span>
+            <small class="text-muted">Just now</small>
+          </div>
+          <p class="mb-2">
+            <strong>Radhey Radhey, noble seeker.</strong> I am your Gita AI spiritual companion.
+          </p>
+          <p class="mb-0">
+            Just as Arjuna stood perplexed upon the sacred field of Kurukshetra, what doubt, sorrow, or dilemma is clouding your mind today? Ask freely, and we shall explore the eternal verses together.
+          </p>
+        </div>
+      </div>
+
+      <!-- Chat Input Footer -->
+      <div class="p-3 bg-white border-top">
+        <form id="chatForm" class="d-flex gap-2">
+          <input
+            type="text"
+            id="chatInput"
+            class="form-control form-control-lg border shadow-none"
+            placeholder="Describe your situation or dilemma (e.g., 'I feel overwhelmed with work...')"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-saffron px-4">
+            <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+        <div class="text-center mt-2 small text-muted">
+          <i class="bi bi-shield-check text-success"></i> Bhagavad Gita wisdom processed locally. Free, private, and confidential.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0 rounded-4">
+        <div class="modal-header border-bottom px-4 pt-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-0 fs-5"><i class="bi bi-search text-orange"></i></span>
+            <input type="text" class="form-control border-0 fs-5" id="modalSearchField" placeholder="Search wisdom topics..." />
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" style="max-height: 480px; overflow-y: auto;">
+          <div id="searchResultsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container text-center small text-secondary">
+      <div class="mb-3">
+        <a href="index.html" class="mx-2 text-secondary">Home</a>
+        <a href="chapters.html" class="mx-2 text-secondary">Chapters</a>
+        <a href="quote.html" class="mx-2 text-secondary">Quotes</a>
+        <a href="aboutGita.html" class="mx-2 text-secondary">About</a>
+        <a href="GitaAi.html" class="mx-2 text-secondary">Gita AI</a>
+        <a href="Donate.html" class="mx-2 text-secondary">Donate</a>
+        <a href="contact.html" class="mx-2 text-secondary">Contact</a>
+      </div>
+      <div>&copy; 2026 Ved Vyas Foundation. Dedicated to Sanatana Dharma. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gita-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialQ = urlParams.get('q');
+      if (initialQ) {
+        askPreset(initialQ);
+      }
+
+      const form = document.getElementById('chatForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chatInput');
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+        processUserMessage(text);
+      });
+    });
+
+    function askPreset(q) {
+      processUserMessage(q);
+    }
+
+    function processUserMessage(userText) {
+      appendMessage('user', userText);
+
+      // Typing indicator
+      const chatContainer = document.getElementById('chatMessages');
+      const typingEl = document.createElement('div');
+      typingEl.className = 'ai-msg bot text-muted';
+      typingEl.id = 'typingIndicator';
+      typingEl.innerHTML = '<i class="bi bi-hourglass-split"></i> Contemplating the eternal shlokas...';
+      chatContainer.appendChild(typingEl);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+
+      setTimeout(() => {
+        const indicator = document.getElementById('typingIndicator');
+        if (indicator) indicator.remove();
+
+        const reply = generateAiReply(userText);
+        appendMessage('bot', reply);
+      }, 700);
+    }
+
+    function appendMessage(sender, text) {
+      const chatContainer = document.getElementById('chatMessages');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `ai-msg ${sender}`;
+
+      if (sender === 'bot') {
+        // Convert simple markdown to html
+        let formatted = text
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          .replace(/\n\n/g, '<br><br>')
+          .replace(/\n/g, '<br>')
+          .replace(/> "(.*?)"/g, '<blockquote class="border-start border-warning border-3 ps-2 my-2 fst-italic">$1</blockquote>');
+
+        msgDiv.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="badge bg-warning text-dark">Lord Sri Krishna</span>
+            <button class="btn btn-sm btn-link text-orange p-0" onclick="speakText('${text.replace(/'/g, "\\'").replace(/\n/g, " ")}')">
+              <i class="bi bi-volume-up"></i>
+            </button>
+          </div>
+          <div>${formatted}</div>
+        `;
+      } else {
+        msgDiv.innerText = text;
+      }
+
+      chatContainer.appendChild(msgDiv);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function generateAiReply(query) {
+      const q = query.toLowerCase();
+      const corpus = window.GITA_DATA.aiQA;
+
+      for (let item of corpus) {
+        if (item.keywords.some(k => q.includes(k))) {
+          return item.response;
+        }
+      }
+
+      // Fallback wisdom response
+      return `**Radhey Radhey.** In times of challenge, remember Lord Krishna's eternal assurance in Bhagavad Gita (2.47 & 6.5):
+
+*"Elevate yourself through the power of your own mind, and do not degrade yourself. For the mind alone is your greatest ally, and the mind alone can be your greatest enemy."*
+
+Whatever situation you are facing:
+1. **Focus solely on your righteous duty (Dharma):** Ask yourself, *"What is the most honest, constructive action I can take right now?"*
+2. **Surrender the burden of outcomes (BG 18.66):** Anxiety dissipates when you realize you are merely an instrument (Nimitta-matram) in the cosmic tapestry.
+3. **Cultivate inner stillness:** Take 5 deep breaths and remember that your true Self (Atman) is untouched by external turmoil.`;
+    }
+
+    function clearChat() {
+      const chatContainer = document.getElementById('chatMessages');
+      chatContainer.innerHTML = `
+        <div class="ai-msg bot">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="badge bg-warning text-dark">Lord Sri Krishna</span>
+            <small class="text-muted">Just now</small>
+          </div>
+          <p class="mb-0">The conversation has been cleared. What is on your mind now, dear seeker?</p>
+        </div>
+      `;
+      showToast('Chat history cleared 🧹');
+    }
+  </script>
+</body>
+</html>
+

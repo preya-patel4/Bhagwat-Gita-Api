@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bhagavad Gita — Eternal Wisdom for Modern Living</title>
+  <meta name="description" content="Explore the sacred 700 verses of the Bhagavad Gita with audio recitation, chapter summaries, verse-by-verse translation, quotes, and AI spiritual guidance." />
+  <meta name="theme-color" content="#143246" />
+
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('gita_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-bs-theme', t);
+    })();
+  </script>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/home.css" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-ring"></div>
+    <div class="preloader-om">ॐ</div>
+    <div class="preloader-text">Awakening Wisdom</div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="py-1 px-3 bg-dark text-white d-flex justify-content-between align-items-center flex-wrap small">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark fw-bold">ॐ श्रीपरमात्मने नमः</span>
+      <span class="d-none d-md-inline text-light">Welcome to the Official Bhagavad Gita Digital Portal</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-warning py-0 px-2 ambient-sound-toggle">
+        <i class="bi bi-music-note-beamed"></i> Play Om Drone
+      </button>
+      <button class="btn btn-sm text-white py-0 px-2 theme-toggle-btn" title="Toggle Dark/Light Mode">
+        <i class="bi bi-moon-stars-fill theme-toggle-icon"></i>
+      </button>
+      <div class="dropdown">
+        <button class="btn btn-sm text-white dropdown-toggle py-0" type="button" data-bs-toggle="dropdown">
+          <i class="bi bi-translate me-1"></i> English
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+          <li><a class="dropdown-item active" href="#">English</a></li>
+          <li><a class="dropdown-item" href="aboutGita.html">हिन्दी (Hindi)</a></li>
+          <li><a class="dropdown-item" href="aboutGita.html">संस्कृतम् (Sanskrit)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-xl custom-navbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand" href="index.html">
+        <span class="om-icon">ॐ</span>
+        <span>Bhagavad Gita</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+        <ul class="navbar-nav mb-2 mb-xl-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="chapters.html" id="chaptersDropdown" data-bs-toggle="dropdown">
+              <i class="bi bi-book"></i>
+              <span>Chapters</span>
+            </a>
+            <ul class="dropdown-menu navbar-chapters-dropdown shadow-lg border-0" style="max-height: 400px; overflow-y: auto; min-width: 280px;"></ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="chapters.html"><i class="bi bi-grid-3x3-gap"></i><span>All Chapters</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="quote.html"><i class="bi bi-quote"></i><span>Quotes</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutGita.html"><i class="bi bi-info-circle"></i><span>About Gita</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="GitaAi.html"><i class="bi bi-stars text-warning"></i><span>Gita AI</span><span class="badge-ai-pill">AI</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="Donate.html"><i class="bi bi-heart-fill text-danger"></i><span>Donate</span></a></li>
+        </ul>
+
+        <div class="navbar-controls-right">
+          <div class="navbar-search-wrapper">
+            <i class="bi bi-search search-icon-inside"></i>
+            <input class="form-control global-search-input" type="search" placeholder="Search verses or topics..." readonly style="cursor: pointer;" />
+          </div>
+          <a href="GitaAi.html" class="btn-ask-krishna">
+            <i class="bi bi-chat-quote-fill"></i>
+            <span>Ask Krishna</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="home-hero">
+    <canvas id="heroParticles" aria-hidden="true"></canvas>
+    <div class="hero-spotlight" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-kicker">
+            <span class="dot">ॐ</span>
+            The Song of the Divine · 700 Shlokas · 18 Chapters
+          </div>
+          <h1 class="hero-title">
+            <span class="line"><span>Ancient Wisdom to</span></span>
+            <span class="line"><span><span class="hero-typed" id="typedText">Master Your Mind.</span><span class="typed-cursor"></span></span></span>
+          </h1>
+          <p class="hero-sub">
+            Step onto the battlefield of Kurukshetra where Lord Krishna revealed to Arjuna the timeless science of the mind, duty, and inner freedom &mdash; now reimagined for the modern seeker.
+          </p>
+          <div class="hero-ctas d-flex flex-wrap gap-3">
+            <a href="#chaptersSection" class="btn-glow"><i class="bi bi-book-half"></i> Begin Reading</a>
+            <a href="GitaAi.html" class="btn-ghost"><span class="play-dot"><i class="bi bi-stars"></i></span> Ask Gita AI</a>
+          </div>
+          <div class="hero-mini-stats">
+            <div><div class="num">18</div><div class="lbl">Chapters</div></div>
+            <div><div class="num">700</div><div class="lbl">Verses</div></div>
+            <div><div class="num">5,000+</div><div class="lbl">Years Old</div></div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="hero-visual" id="heroVisual">
+            <svg class="mandala-svg" viewBox="0 0 500 500" aria-hidden="true">
+              <g class="spin-slow">
+                <circle class="ring draw" cx="250" cy="250" r="236" />
+                <circle class="ring-dash" cx="250" cy="250" r="222" />
+                <g id="mandalaSpokes"></g>
+              </g>
+              <g class="spin-rev" id="mandalaPetalsOuter"></g>
+              <g class="spin-mid">
+                <circle class="ring" cx="250" cy="250" r="150" />
+                <circle class="ring-dash" cx="250" cy="250" r="138" />
+                <g id="mandalaPetalsInner"></g>
+              </g>
+            </svg>
+            <div class="orbit" style="--inset: 3%; --speed: 38s;">
+              <div class="orbit-chip"><span><i class="bi bi-lightning-charge-fill"></i> Karma Yoga</span></div>
+            </div>
+            <div class="orbit" style="--inset: 3%; --speed: 38s; animation-delay: -12.6s;">
+              <div class="orbit-chip" style="animation-delay: -12.6s;"><span><i class="bi bi-heart-fill"></i> Bhakti Yoga</span></div>
+            </div>
+            <div class="orbit" style="--inset: 3%; --speed: 38s; animation-delay: -25.3s;">
+              <div class="orbit-chip" style="animation-delay: -25.3s;"><span><i class="bi bi-lightbulb-fill"></i> Jnana Yoga</span></div>
+            </div>
+            <div class="hero-om-core"><span>ॐ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#explore" class="scroll-cue"><span class="mouse"></span>Scroll</a>
+  </header>
+
+  <!-- ===================== QUOTE MARQUEE ===================== -->
+  <div class="quote-marquee" aria-label="Bhagavad Gita quotes ticker">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ===================== STATS ===================== -->
+  <section class="home-section tight">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-lg-3 reveal" style="--d: 0s;">
+          <div class="stat-tile">
+            <div class="stat-icon"><i class="bi bi-journal-bookmark-fill"></i></div>
+            <div class="stat-num" data-count="18">0</div>
+            <div class="stat-label">Sacred Chapters</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 reveal" style="--d: 0.1s;">
+          <div class="stat-tile">
+            <div class="stat-icon"><i class="bi bi-music-note-list"></i></div>
+            <div class="stat-num" data-count="700">0</div>
+            <div class="stat-label">Divine Shlokas</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 reveal" style="--d: 0.2s;">
+          <div class="stat-tile">
+            <div class="stat-icon"><i class="bi bi-translate"></i></div>
+            <div class="stat-num" data-count="80" data-suffix="+">0</div>
+            <div class="stat-label">Languages Translated</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 reveal" style="--d: 0.3s;">
+          <div class="stat-tile">
+            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-num" data-count="1000000" data-suffix="+">0</div>
+            <div class="stat-label">Seekers Inspired</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EXPLORE PORTAL (all navigation) ===================== -->
+  <section class="home-section" id="explore">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow center reveal">Explore the Portal</div>
+        <h2 class="section-title reveal" style="--d: 0.1s;">Every Path Leads to <span class="text-gradient">Inner Wisdom</span></h2>
+        <p class="section-lead mx-auto reveal" style="--d: 0.2s;">Choose where your journey begins today &mdash; read the scripture, hear its echoes, ask your questions, or help keep this light burning.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal" style="--d: 0s;">
+          <a href="chapters.html" class="portal-card featured">
+            <span class="portal-tag">Start Here</span>
+            <div class="portal-icon"><i class="bi bi-book-half"></i></div>
+            <h3>All 18 Chapters</h3>
+            <p>Journey from Arjuna's despair to ultimate liberation. Summaries, key teachings, and the most powerful shlokas of every chapter.</p>
+            <span class="portal-link">Browse Chapters <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal" style="--d: 0.1s;">
+          <a href="quote.html" class="portal-card">
+            <span class="portal-tag">Daily Spark</span>
+            <div class="portal-icon"><i class="bi bi-quote"></i></div>
+            <h3>Immortal Quotes</h3>
+            <p>Timeless aphorisms on duty, fear, the soul, and peace &mdash; filter by life theme, listen aloud, and share with loved ones.</p>
+            <span class="portal-link">Read Quotes <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal" style="--d: 0.2s;">
+          <a href="aboutGita.html" class="portal-card">
+            <span class="portal-tag">Origins</span>
+            <div class="portal-icon"><i class="bi bi-info-circle"></i></div>
+            <h3>About the Gita</h3>
+            <p>Discover its place in the Mahabharata, the sage Vyasa who composed it, and why Einstein, Gandhi and Thoreau revered it.</p>
+            <span class="portal-link">Learn the Story <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal" style="--d: 0s;">
+          <a href="GitaAi.html" class="portal-card">
+            <span class="portal-tag">AI Powered</span>
+            <div class="portal-icon"><i class="bi bi-stars"></i></div>
+            <h3>Gita AI Companion</h3>
+            <p>Ask any life question &mdash; career, grief, anger, purpose &mdash; and receive counsel grounded in exact verses from Krishna.</p>
+            <span class="portal-link">Start a Conversation <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal" style="--d: 0.1s;">
+          <a href="ch1detail.html" class="portal-card">
+            <span class="portal-tag">Deep Study</span>
+            <div class="portal-icon"><i class="bi bi-translate"></i></div>
+            <h3>Verse-by-Verse Study</h3>
+            <p>Sanskrit original, transliteration, word-by-word Anvaya, English &amp; Hindi translations, and psychological commentary.</p>
+            <span class="portal-link">Study Verse 1.1 <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-4 reveal" style="--d: 0.2s;">
+          <a href="Donate.html" class="portal-card">
+            <span class="portal-tag">Seva</span>
+            <div class="portal-icon"><i class="bi bi-heart"></i></div>
+            <h3>Support the Mission</h3>
+            <p>Help us keep the Gita free for every seeker worldwide &mdash; and receive a personalised Certificate of Vedic Patronage.</p>
+            <span class="portal-link">Offer Seva <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SPIRITUAL Rx ===================== -->
+  <section class="home-section section-tint">
+    <div class="container">
+      <div class="problem-solver-box reveal-zoom">
+        <div class="row align-items-center mb-3">
+          <div class="col-lg-8">
+            <div class="section-eyebrow">Interactive Spiritual Rx</div>
+            <h2 class="fw-bold mb-1">What is weighing on your heart today?</h2>
+            <p class="text-secondary mb-0">Select your current dilemma to receive immediate, specific counsel from the Bhagavad Gita:</p>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+            <a href="GitaAi.html" class="btn btn-outline-secondary btn-sm rounded-pill">
+              <i class="bi bi-chat-dots-fill text-warning me-1"></i> Ask a Custom Question
+            </a>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-1 my-3">
+          <button class="mood-chip-btn active" data-dilemma="anxiety"><i class="bi bi-lightning-charge"></i> Anxiety &amp; Overthinking</button>
+          <button class="mood-chip-btn" data-dilemma="indecision"><i class="bi bi-question-diamond"></i> Decision Paralysis</button>
+          <button class="mood-chip-btn" data-dilemma="motivation"><i class="bi bi-hourglass-split"></i> Procrastination</button>
+          <button class="mood-chip-btn" data-dilemma="anger"><i class="bi bi-fire"></i> Anger &amp; Frustration</button>
+          <button class="mood-chip-btn" data-dilemma="grief"><i class="bi bi-heartbreak"></i> Grief &amp; Loss</button>
+          <button class="mood-chip-btn" data-dilemma="fear"><i class="bi bi-shield-exclamation"></i> Fear of Failure</button>
+        </div>
+
+        <div id="dilemmaResultBox">
+          <div class="guidance-result-card shadow-sm">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-warning text-dark fs-6 px-3 py-2"><i class="bi bi-lightning-charge me-1"></i> Feeling Overwhelmed &amp; Anxious</span>
+                <span class="badge bg-secondary fs-6 px-3 py-2">BG 2.14 &amp; BG 2.47</span>
+              </div>
+              <button class="btn btn-sm btn-outline-dark" onclick="speakText('Physical sensations, pleasure and pain, praise and blame are fleeting visitors like winter and summer. They come and go. Endure them patiently.')">
+                <i class="bi bi-volume-up me-1"></i> Listen Counsel
+              </button>
+            </div>
+            <p class="sanskrit-verse-quote text-center my-3">मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः | आगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ||</p>
+            <div class="fs-6 mb-3 lh-lg text-dark">
+              <strong>Krishna's Guidance:</strong> Pleasure and pain, praise and blame are fleeting visitors like winter and summer. Endure them patiently (Titiksha). When you stop fighting the storm in your mind and focus on your immediate actionable step, peace returns.
+            </div>
+            <div class="p-3 bg-white border rounded d-flex align-items-center gap-3">
+              <i class="bi bi-check-circle-fill text-success fs-3"></i>
+              <div>
+                <strong class="text-success">Actionable Prescription:</strong>
+                <div class="small text-muted">Take 3 deep breaths. Write down 1 thing you can control right now and let go of 1 outcome that is out of your hands.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SHLOKA OF THE DAY ===================== -->
+  <section class="home-section tight">
+    <div class="container">
+      <div class="verse-of-day-card reveal">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="verse-badge-orange"><i class="bi bi-sun-fill me-1"></i> Shloka of the Day</span>
+            <span class="badge bg-dark">BG 2.47</span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn-chant-audio" onclick="speakText('कर्मण्येवाधिकारस्ते मा फलेषु कदाचन | You have a right only to work, never to the fruits of work.')" title="Listen Audio"><i class="bi bi-volume-up-fill"></i></button>
+            <button class="btn-chant-audio" onclick="shareVerse('Bhagavad Gita 2.47', 'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन | You have a right to perform your prescribed duty, but never to the fruits of action.')" title="Share Verse"><i class="bi bi-share-fill"></i></button>
+            <button class="btn-chant-audio" onclick="toggleBookmark('BG 2.47', 'Karmanye Vadhikaraste')" title="Bookmark"><i class="bi bi-bookmark-fill"></i></button>
+          </div>
+        </div>
+
+        <div class="sanskrit-verse-quote word-reveal">
+          कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।<br />
+          मा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥ २.४७ ॥
+        </div>
+
+        <p class="text-center text-secondary fst-italic mb-3">
+          karmaṇy-evādhikāras te mā phaleṣu kadācana · mā karma-phala-hetur bhūr mā te saṅgo 'stv akarmaṇi
+        </p>
+
+        <blockquote class="blockquote text-center my-4">
+          <p class="fs-5 fw-semibold mb-2">"You have a right only to perform your prescribed duty, but never to the fruits of action. Never let the fruits of action be your motive, nor let your attachment be to inaction."</p>
+          <footer class="blockquote-footer mt-2">Lord Sri Krishna to Arjuna in <cite title="Chapter 2">Sankhya Yoga (2.47)</cite></footer>
+        </blockquote>
+
+        <div class="text-center mt-4">
+          <a href="chapter2.html" class="btn btn-sm btn-outline-warning text-dark fw-bold px-4 py-2 rounded-pill">Explore Chapter 2 in Depth <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== STORY TIMELINE (About Gita) ===================== -->
+  <section class="home-section">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-eyebrow center reveal">The Story Behind the Song</div>
+        <h2 class="section-title reveal" style="--d: 0.1s;">A Dialogue That <span class="text-gradient">Changed the World</span></h2>
+        <p class="section-lead mx-auto reveal" style="--d: 0.2s;">Five moments on the battlefield of Kurukshetra that gave humanity its most practical guide to life.</p>
+      </div>
+
+      <div class="timeline" id="storyTimeline">
+        <div class="timeline-line"><div class="timeline-progress"></div></div>
+
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card reveal-right">
+            <span class="timeline-step">Moment 01 · Chapter 1</span>
+            <h4><i class="bi bi-flag-fill text-orange me-2"></i>Two Armies Face Each Other</h4>
+            <p>On the holy field of Kurukshetra, the Pandavas and Kauravas stand ready for war. Conches thunder across the plain as the greatest battle of the age begins.</p>
+            <a href="chapter1.html" class="ref">Read Chapter 1 →</a>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card reveal-left">
+            <span class="timeline-step">Moment 02 · BG 1.47</span>
+            <h4><i class="bi bi-cloud-drizzle-fill text-orange me-2"></i>Arjuna's Despair</h4>
+            <p>Seeing teachers, cousins and friends in the opposing ranks, the mighty archer drops his bow, overwhelmed by grief and moral confusion.</p>
+            <a href="ch1detail.html" class="ref">Study the verses →</a>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card reveal-right">
+            <span class="timeline-step">Moment 03 · Chapter 2</span>
+            <h4><i class="bi bi-chat-heart-fill text-orange me-2"></i>Krishna Begins to Teach</h4>
+            <p>Krishna reveals that the soul is eternal and introduces Nishkama Karma &mdash; acting with full devotion while letting go of attachment to results.</p>
+            <a href="chapter2.html" class="ref">Read Chapter 2 →</a>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card reveal-left">
+            <span class="timeline-step">Moment 04 · Chapter 11</span>
+            <h4><i class="bi bi-brightness-high-fill text-orange me-2"></i>The Cosmic Vision</h4>
+            <p>Granted divine sight, Arjuna beholds the Vishwaroopa &mdash; a form brighter than a thousand suns, containing all of time and every galaxy.</p>
+            <a href="chapter11.html" class="ref">Read Chapter 11 →</a>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card reveal-right">
+            <span class="timeline-step">Moment 05 · BG 18.73</span>
+            <h4><i class="bi bi-sunrise-fill text-orange me-2"></i>Arjuna Rises</h4>
+            <p>His doubts dispelled, Arjuna lifts his bow once more &mdash; not with fear or ego, but with clarity, surrender, and purpose.</p>
+            <a href="chapter18.html" class="ref">Read Chapter 18 →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-2 reveal">
+        <a href="aboutGita.html" class="btn btn-saffron"><i class="bi bi-info-circle"></i> Discover the Full History</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== THREE PATHS OF YOGA ===================== -->
+  <section class="home-section section-tint">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow center reveal">Three Divine Pathways</div>
+        <h2 class="section-title reveal" style="--d: 0.1s;">Which Path <span class="text-gradient">Calls to You?</span></h2>
+        <p class="section-lead mx-auto reveal" style="--d: 0.2s;">The Gita's 18 chapters unfold across three paths of Yoga. Hover or tap a card to reveal its secret.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4 reveal" style="--d: 0s;">
+          <div class="flip-card" tabindex="0" role="button" aria-label="Karma Yoga card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front" style="--glow: rgba(108, 196, 192, 0.4);">
+                <span class="glyph">कर्म</span>
+                <div class="yoga-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                <h3>Karma Yoga</h3>
+                <div class="sub">The Path of Selfless Action · Ch 1–6</div>
+                <div class="hint"><i class="bi bi-arrow-repeat me-1"></i> Reveal teaching</div>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>Act Without Attachment</h4>
+                <div class="verse">योगः कर्मसु कौशलम्</div>
+                <p>"Yoga is excellence in action" (BG 2.50). Perform your duty with total focus, offer the results to the Divine, and anxiety dissolves. Perfect for doers, leaders and creators.</p>
+                <a href="chapter3.html" class="btn-sm-link">Read Karma Yoga <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal" style="--d: 0.12s;">
+          <div class="flip-card" tabindex="0" role="button" aria-label="Bhakti Yoga card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front" style="--glow: rgba(230, 207, 156, 0.4);">
+                <span class="glyph">भक्ति</span>
+                <div class="yoga-icon"><i class="bi bi-heart-fill"></i></div>
+                <h3>Bhakti Yoga</h3>
+                <div class="sub">The Path of Loving Devotion · Ch 7–12</div>
+                <div class="hint"><i class="bi bi-arrow-repeat me-1"></i> Reveal teaching</div>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>Love Without Condition</h4>
+                <div class="verse">पत्रं पुष्पं फलं तोयम्</div>
+                <p>"A leaf, a flower, a fruit, or water offered with love, I accept" (BG 9.26). The Divine needs no grand ritual &mdash; only a sincere heart. For the feeling, devoted soul.</p>
+                <a href="chapter12.html" class="btn-sm-link">Read Bhakti Yoga <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal" style="--d: 0.24s;">
+          <div class="flip-card" tabindex="0" role="button" aria-label="Jnana Yoga card">
+            <div class="flip-inner">
+              <div class="flip-face flip-front" style="--glow: rgba(159, 220, 214, 0.35);">
+                <span class="glyph">ज्ञान</span>
+                <div class="yoga-icon"><i class="bi bi-lightbulb-fill"></i></div>
+                <h3>Jnana Yoga</h3>
+                <div class="sub">The Path of Wisdom · Ch 13–18</div>
+                <div class="hint"><i class="bi bi-arrow-repeat me-1"></i> Reveal teaching</div>
+              </div>
+              <div class="flip-face flip-back">
+                <h4>Know Your True Self</h4>
+                <div class="verse">न हि ज्ञानेन सदृशं</div>
+                <p>"Nothing in this world purifies like knowledge" (BG 4.38). You are not your body or moods &mdash; you are the eternal witness. For the thinker and the seeker of truth.</p>
+                <a href="chapter13.html" class="btn-sm-link">Read Jnana Yoga <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 18 CHAPTERS ===================== -->
+  <section class="home-section" id="chaptersSection">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+        <div>
+          <div class="section-eyebrow reveal">The Complete Canon</div>
+          <h2 class="section-title mb-1 reveal" style="--d: 0.1s;">Explore All 18 Chapters</h2>
+          <p class="text-secondary mb-0 reveal" style="--d: 0.2s;">700 verses structured across the three divine pathways of Yoga.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 reveal" style="--d: 0.2s;">
+          <button class="yoga-filter-tab active" data-filter="all">All 18</button>
+          <button class="yoga-filter-tab" data-filter="Karma Yoga">Karma (1–6)</button>
+          <button class="yoga-filter-tab" data-filter="Bhakti Yoga">Bhakti (7–12)</button>
+          <button class="yoga-filter-tab" data-filter="Jnana Yoga">Jnana (13–18)</button>
+        </div>
+      </div>
+      <div class="row g-4" id="chapterGrid"></div>
+      <div class="text-center mt-5 reveal">
+        <a href="chapters.html" class="btn btn-saffron"><i class="bi bi-grid-3x3-gap"></i> Open the Chapters Library</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== QUOTES CAROUSEL ===================== -->
+  <section class="home-section tight">
+    <div class="container">
+      <div class="quote-stage-wrap reveal-zoom">
+        <div class="text-center mb-3">
+          <div class="section-eyebrow center" style="color:#9fdcd6;">Words That Awaken</div>
+        </div>
+        <div class="quote-stage" id="quoteStage"></div>
+        <div class="quote-controls">
+          <button class="q-btn" id="quotePrev" aria-label="Previous quote"><i class="bi bi-chevron-left"></i></button>
+          <div class="q-dots" id="quoteDots"></div>
+          <button class="q-btn" id="quoteNext" aria-label="Next quote"><i class="bi bi-chevron-right"></i></button>
+          <button class="q-btn" id="quoteListen" aria-label="Listen to quote"><i class="bi bi-volume-up"></i></button>
+        </div>
+        <div class="text-center mt-4">
+          <a href="quote.html" class="btn-glow"><i class="bi bi-quote"></i> Explore All Quotes</a>
+        </div>
+        <div class="q-progress" id="quoteProgress"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GITA AI DEMO ===================== -->
+  <section class="home-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 reveal-left">
+          <div class="section-eyebrow">Gita AI Companion</div>
+          <h2 class="section-title">Ask Krishna <span class="text-gradient">Anything</span></h2>
+          <p class="section-lead">Our spiritual dialogue engine cross-references all 700 verses and classical commentaries to answer your real-life questions with exact citations.</p>
+          <ul class="ai-feature-list">
+            <li><i class="bi bi-bullseye"></i><div><strong>Verse-grounded answers</strong>Every response cites the precise chapter and shloka.</div></li>
+            <li><i class="bi bi-emoji-smile"></i><div><strong>Compassionate &amp; practical</strong>Guidance for career, relationships, grief and stress.</div></li>
+            <li><i class="bi bi-volume-up"></i><div><strong>Listen aloud</strong>Hear Krishna's counsel read back to you, anytime.</div></li>
+          </ul>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="GitaAi.html" class="btn btn-saffron"><i class="bi bi-chat-quote-fill"></i> Launch Gita AI</a>
+            <a href="GitaAi.html?q=What%20is%20my%20Dharma?" class="btn btn-outline-secondary rounded-pill px-4">"What is my Dharma?"</a>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal-right">
+          <div class="ai-demo-window">
+            <div class="ai-demo-head">
+              <div class="avatar">ॐ</div>
+              <div>
+                <strong>Gita AI</strong>
+                <div class="status">Online · Guided by 700 verses</div>
+              </div>
+              <i class="bi bi-three-dots ms-auto"></i>
+            </div>
+            <div class="ai-demo-body" id="aiDemoBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WORLD THINKERS ===================== -->
+  <section class="home-section section-tint">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-eyebrow center reveal">Universal Appeal</div>
+        <h2 class="section-title reveal" style="--d: 0.1s;">What Great Minds Said</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4 reveal" style="--d: 0s;">
+          <div class="thinker-card">
+            <div class="q-mark"><i class="bi bi-quote"></i></div>
+            <p>"When I read the Bhagavad Gita and reflect about how God created this universe, everything else seems so superfluous."</p>
+            <div class="who"><span class="initial">AE</span><div><strong>Albert Einstein</strong><small>Physicist</small></div></div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal" style="--d: 0.12s;">
+          <div class="thinker-card">
+            <div class="q-mark"><i class="bi bi-quote"></i></div>
+            <p>"When doubts haunt me, when disappointments stare me in the face, I turn to Bhagavad Gita and find a verse to comfort me."</p>
+            <div class="who"><span class="initial">MG</span><div><strong>Mahatma Gandhi</strong><small>Leader of India's Independence</small></div></div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal" style="--d: 0.24s;">
+          <div class="thinker-card">
+            <div class="q-mark"><i class="bi bi-quote"></i></div>
+            <p>"The Bhagavad Gita is the most systematic statement of spiritual evolution of endowing value to mankind."</p>
+            <div class="who"><span class="initial">AH</span><div><strong>Aldous Huxley</strong><small>Author &amp; Philosopher</small></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOG ===================== -->
+  <section class="home-section">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+        <div>
+          <div class="section-eyebrow reveal">Gita Journal</div>
+          <h2 class="section-title mb-0 reveal" style="--d: 0.1s;">Ancient Wisdom, Modern Life</h2>
+        </div>
+        <a href="blog.html" class="portal-link reveal" style="--d: 0.2s;">View all articles <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal" style="--d: 0s;">
+          <a href="blog.html" class="blog-card">
+            <div class="blog-cover" style="--c1:#143246; --c2:#2f7f86;"><i class="bi bi-cpu"></i></div>
+            <div class="blog-body">
+              <span class="blog-meta">Psychology · 6 min</span>
+              <h4>Krishna's Battlefield Psychology: Overcoming Cognitive Overload</h4>
+              <span class="read">Read article →</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal" style="--d: 0.1s;">
+          <a href="blog.html" class="blog-card">
+            <div class="blog-cover" style="--c1:#1b3f52; --c2:#b8955a;"><i class="bi bi-rocket-takeoff"></i></div>
+            <div class="blog-body">
+              <span class="blog-meta">Work · 5 min</span>
+              <h4>Nishkama Karma in Tech &amp; Startups: 100% Effort, Zero Burnout</h4>
+              <span class="read">Read article →</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal" style="--d: 0.2s;">
+          <a href="blog.html" class="blog-card">
+            <div class="blog-cover" style="--c1:#0f2233; --c2:#3f6f8f;"><i class="bi bi-stars"></i></div>
+            <div class="blog-body">
+              <span class="blog-meta">Science · 8 min</span>
+              <h4>Oppenheimer, Quantum Physics, and Chapter 11: The Cosmic Form</h4>
+              <span class="read">Read article →</span>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal" style="--d: 0.3s;">
+          <a href="blog.html" class="blog-card">
+            <div class="blog-cover" style="--c1:#2f7f86; --c2:#9fdcd6;"><i class="bi bi-sunrise"></i></div>
+            <div class="blog-body">
+              <span class="blog-meta">Habits · 4 min</span>
+              <h4>Conquering Morning Inertia: 5 Vedic Habits for Supreme Focus</h4>
+              <span class="read">Read article →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DONATE ===================== -->
+  <section class="home-section tight">
+    <div class="container">
+      <div class="donate-panel reveal-zoom">
+        <div class="row align-items-center g-5 position-relative">
+          <div class="col-lg-5 text-center text-lg-start">
+            <div class="diya mx-lg-0"><div class="flame"></div><div class="bowl"></div></div>
+            <div class="section-eyebrow">Seva · Support the Light</div>
+            <h2 class="section-title">Keep the Gita <span class="text-gradient">Free for All</span></h2>
+            <p class="text-secondary">Every offering funds translations, audio recitations, and free access for seekers in over 150 countries.</p>
+            <div class="d-flex justify-content-between small fw-bold mt-4">
+              <span class="text-orange">₹7,40,000 raised</span>
+              <span class="text-secondary">Goal ₹10,00,000</span>
+            </div>
+            <div class="goal-bar"><div class="goal-fill" id="goalFill" data-goal="74"></div></div>
+            <div class="small text-secondary">1,284 devotees have contributed this month 🙏</div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-sm-6"><div class="tier-card"><div class="amt">₹101</div><p>Sponsors one shloka's audio recitation for a full year.</p></div></div>
+              <div class="col-sm-6"><div class="tier-card"><div class="amt">₹501</div><p>Funds translation of a chapter summary into a new language.</p></div></div>
+              <div class="col-sm-6"><div class="tier-card"><div class="amt">₹1,100</div><p>Delivers printed Gitas to a school or village library.</p></div></div>
+              <div class="col-sm-6"><div class="tier-card"><div class="amt">₹5,001</div><p>Keeps Gita AI free for 1,000 seekers for a whole month.</p></div></div>
+            </div>
+            <div class="mt-4 d-flex flex-wrap gap-3 align-items-center">
+              <a href="Donate.html" class="btn btn-saffron"><i class="bi bi-heart-fill"></i> Offer Your Seva</a>
+              <span class="small text-secondary"><i class="bi bi-patch-check-fill text-orange me-1"></i> Receive a Certificate of Vedic Patronage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== APP + API ===================== -->
+  <section class="home-section section-tint">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5 reveal-left">
+          <div class="phone-mock">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="d-flex justify-content-between align-items-center mb-3 mt-2">
+                <strong>ॐ Gita Daily</strong><i class="bi bi-bell"></i>
+              </div>
+              <div class="phone-card hero-c" style="animation-delay: .2s;">
+                <small class="opacity-75">Shloka of the Day</small>
+                <div class="fw-bold mt-1">BG 2.47 · Karmanye Vadhikaraste</div>
+              </div>
+              <div class="phone-card" style="animation-delay: .4s;"><i class="bi bi-play-circle-fill text-orange me-1"></i> Chapter 2 · Audio 12:40</div>
+              <div class="phone-card" style="animation-delay: .6s;"><i class="bi bi-bookmark-fill text-orange me-1"></i> 5 saved verses</div>
+              <div class="phone-card" style="animation-delay: .8s;"><i class="bi bi-fire text-orange me-1"></i> 21-day reading streak</div>
+              <div class="phone-card" style="animation-delay: 1s;"><i class="bi bi-stars text-orange me-1"></i> Ask Gita AI</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="reveal-right">
+            <div class="section-eyebrow">Take It Everywhere</div>
+            <h2 class="section-title">The Gita in Your Pocket &amp; Your Code</h2>
+            <p class="section-lead mb-4">Read offline with daily reminders on our mobile app, or build your own spiritual apps with our free, open REST API.</p>
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <a href="app.html" class="btn btn-saffron"><i class="bi bi-phone"></i> Get the App</a>
+              <a href="api.html" class="btn btn-outline-secondary rounded-pill px-4"><i class="bi bi-code-slash me-1"></i> API Docs</a>
+            </div>
+          </div>
+          <div class="code-window reveal" style="--d: 0.2s;">
+            <div class="code-head"><span></span><span></span><span></span><em>api.bhagavadgita.io</em></div>
+            <pre class="code-body" id="apiCode"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== NEWSLETTER ===================== -->
+  <section class="home-section">
+    <div class="container">
+      <div class="newsletter-cta reveal-zoom">
+        <span class="floating-lotus" style="top: 10%; left: 6%; font-size: 4rem;">ॐ</span>
+        <span class="floating-lotus" style="bottom: 8%; right: 7%; font-size: 5rem; animation-delay: -3s;">卐</span>
+        <div class="section-eyebrow center" style="color:#9fdcd6;">Daily Wisdom</div>
+        <h2 class="fw-bold display-6 mb-2">Receive the Shloka of the Day</h2>
+        <p class="mb-4 mx-auto" style="max-width: 560px;">Start each morning with one sacred verse in Sanskrit, transliteration, and a practical contemplation.</p>
+        <form class="newsletter-sub-form row g-3 justify-content-center">
+          <div class="col-12 col-md-4"><input type="text" class="form-control" placeholder="Your Full Name" required /></div>
+          <div class="col-12 col-md-4"><input type="email" class="form-control" placeholder="Your Email Address" required /></div>
+          <div class="col-12 col-md-auto d-grid"><button type="submit" class="btn-glow border-0 justify-content-center"><i class="bi bi-send-fill"></i> Subscribe</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg viewBox="0 0 50 50"><circle class="ring-bg" cx="25" cy="25" r="22" /><circle class="ring-fg" cx="25" cy="25" r="22" /></svg>
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Global Search Modal -->
+  <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0 rounded-4">
+        <div class="modal-header border-bottom px-4 pt-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-0 fs-5"><i class="bi bi-search text-orange"></i></span>
+            <input type="text" class="form-control border-0 fs-5" id="modalSearchField" placeholder="Search chapters, verses, or keywords (e.g. Karma, Arjuna)..." />
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" style="max-height: 480px; overflow-y: auto;">
+          <div id="searchResultsList">
+            <div class="text-center py-4 text-muted">
+              <i class="bi bi-search display-6 d-block mb-2"></i>
+              Type keywords like <em>Karma</em>, <em>Arjuna</em>, <em>Yoga</em>, <em>Bhakti</em>, or chapter number...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand mb-3" href="index.html"><span class="om-icon">ॐ</span><span>Bhagavad Gita</span></a>
+          <p class="text-secondary small mt-2">The Ved Vyas Foundation is dedicated to the digital revival, preservation, and modern interactive presentation of the Bhagavad Gita and Vedic scriptures, accessible to every seeker worldwide free of cost.</p>
+          <div class="mt-3">
+            <a href="https://facebook.com" class="footer-social-btn" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+            <a href="https://twitter.com" class="footer-social-btn" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://instagram.com" class="footer-social-btn" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+            <a href="https://youtube.com" class="footer-social-btn" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold text-uppercase mb-3 text-orange">Scripture</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="chapters.html">All 18 Chapters</a></li>
+            <li><a href="chapter1.html">Chapter 1</a></li>
+            <li><a href="chapter2.html">Chapter 2</a></li>
+            <li><a href="ch1detail.html">Verse 1.1 In-Depth</a></li>
+            <li><a href="quote.html">Daily Quotes</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold text-uppercase mb-3 text-orange">Experience</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="GitaAi.html">Gita AI Companion</a></li>
+            <li><a href="aboutGita.html">About The Gita</a></li>
+            <li><a href="blog.html">Articles &amp; Blog</a></li>
+            <li><a href="app.html">Mobile App</a></li>
+            <li><a href="Donate.html">Support / Donate</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold text-uppercase mb-3 text-orange">Developers</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="api.html">Gita REST API</a></li>
+            <li><a href="api.html#docs">API Documentation</a></li>
+            <li><a href="contact.html">Developer Support</a></li>
+            <li><a href="acknowledgements.html">Open Source</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold text-uppercase mb-3 text-orange">Trust &amp; Legal</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2 small">
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="acknowledgements.html">Acknowledgements</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-top pt-3 d-flex justify-content-between align-items-center flex-wrap gap-2 small text-secondary">
+        <div>&copy; 2026 Ved Vyas Foundation. Dedicated to Sanatana Dharma. All rights reserved.</div>
+        <div>Made with devotion for seekers of truth worldwide 🕊️</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gita-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
