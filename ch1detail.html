@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BG 1.1 — Dhritarashtra's Query on Kurukshetra</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="py-1 px-3 bg-dark text-white d-flex justify-content-between align-items-center flex-wrap small">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark fw-bold">ॐ श्रीपरमात्मने नमः</span>
+      <span class="d-none d-md-inline text-light">Verse-by-Verse Deep Study</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-warning py-0 px-2 ambient-sound-toggle">
+        <i class="bi bi-music-note-beamed"></i> Play Om Drone
+      </button>
+      <button class="btn btn-sm text-white py-0 px-2 theme-toggle-btn" title="Toggle Dark/Light Mode">
+        <i class="bi bi-moon-stars-fill theme-toggle-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+    <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-xl custom-navbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand" href="index.html">
+        <span class="om-icon">ॐ</span>
+        <span>Bhagavad Gita</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+        <ul class="navbar-nav mb-2 mb-xl-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="chapters.html" id="chaptersDropdown" data-bs-toggle="dropdown">
+              <i class="bi bi-book"></i>
+              <span>Chapters</span>
+            </a>
+            <ul class="dropdown-menu navbar-chapters-dropdown shadow-lg border-0" style="max-height: 400px; overflow-y: auto; min-width: 280px;"></ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="chapters.html"><i class="bi bi-grid-3x3-gap"></i><span>All Chapters</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="quote.html"><i class="bi bi-quote"></i><span>Quotes</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutGita.html"><i class="bi bi-info-circle"></i><span>About Gita</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="GitaAi.html"><i class="bi bi-stars text-warning"></i><span>Gita AI</span><span class="badge-ai-pill">AI</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="Donate.html"><i class="bi bi-heart-fill text-danger"></i><span>Donate</span></a></li>
+        </ul>
+
+        <div class="navbar-controls-right">
+          <div class="navbar-search-wrapper">
+            <i class="bi bi-search search-icon-inside"></i>
+            <input class="form-control global-search-input" type="search" placeholder="Search verses or topics..." readonly style="cursor: pointer;" />
+          </div>
+          <a href="GitaAi.html" class="btn-ask-krishna">
+            <i class="bi bi-chat-quote-fill"></i>
+            <span>Ask Krishna</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumbs & Navigation -->
+  <div class="container my-3">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 small">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-orange text-decoration-none">Home</a></li>
+          <li class="breadcrumb-item"><a href="chapters.html" class="text-orange text-decoration-none">Chapters</a></li>
+          <li class="breadcrumb-item"><a href="chapter1.html" class="text-orange text-decoration-none">Chapter 1</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Verse 1.1</li>
+        </ol>
+      </nav>
+      <div class="d-flex gap-2">
+        <a href="chapter1.html" class="btn btn-sm btn-outline-secondary">
+          <i class="bi bi-arrow-left"></i> Chapter 1 Verses
+        </a>
+        <a href="chapter1.html#verse-2" class="btn btn-sm btn-outline-warning text-dark">
+          Next Verse (1.2) <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verse Study Card -->
+  <div class="container my-4">
+    <div class="p-4 p-md-5 rounded-4 border bg-card shadow-sm">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 border-bottom pb-3">
+        <div>
+          <span class="badge bg-warning text-dark fs-6 px-3 py-2">Chapter 1 • Verse 1</span>
+          <h1 class="display-6 fw-bold mt-2 mb-0">Bhagavad Gita 1.1</h1>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-saffron" onclick="speakText('धृतराष्ट्र उवाच | धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः | मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||')">
+            <i class="bi bi-volume-up-fill me-1"></i> Listen Shloka
+          </button>
+          <button class="btn btn-outline-secondary" onclick="shareVerse('Bhagavad Gita 1.1', 'धृतराष्ट्र उवाच | धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः | मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||')">
+            <i class="bi bi-share me-1"></i> Share
+          </button>
+        </div>
+      </div>
+
+      <!-- Sanskrit Original -->
+      <div class="text-center py-4 my-3 rounded-4" style="background: var(--saffron-light);">
+        <h2 class="sanskrit-text text-orange display-6 mb-3" style="line-height: 1.8;">
+          धृतराष्ट्र उवाच ।<br />
+          धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः ।<br />
+          मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ॥ १.१ ॥
+        </h2>
+        <p class="fs-5 text-secondary fst-italic mb-0">
+          dhṛtarāṣṭra uvāca<br />
+          dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ<br />
+          māmakāḥ pāṇḍavāś caiva kim akurvata sañjaya
+        </p>
+      </div>
+
+      <!-- Word by Word Meaning (Anvaya) -->
+      <div class="my-4 p-4 border rounded-4 bg-light">
+        <h4 class="fw-bold mb-3 text-orange"><i class="bi bi-translate me-2"></i> Word-by-Word Breakdown (पदच्छेद / Anvaya)</h4>
+        <div class="row g-2 small">
+          <div class="col-md-6 col-lg-4 p-2"><strong>dhṛtarāṣṭraḥ uvāca:</strong> King Dhritarashtra said</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>dharma-kṣetre:</strong> in the holy land of righteousness</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>kuru-kṣetre:</strong> at the field of the Kurus</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>samavetāḥ:</strong> assembled together</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>yuyutsavaḥ:</strong> desiring to fight / eager for war</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>māmakāḥ:</strong> my sons (the Kauravas)</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>pāṇḍavāḥ:</strong> the sons of Pandu</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>ca eva:</strong> and certainly</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>kim akurvata:</strong> what did they do?</div>
+          <div class="col-md-6 col-lg-4 p-2"><strong>sañjaya:</strong> O Sanjaya</div>
+        </div>
+      </div>
+
+      <!-- English Translation -->
+      <div class="my-4">
+        <h4 class="fw-bold text-orange mb-2"><i class="bi bi-globe me-2"></i> English Translation</h4>
+        <blockquote class="blockquote p-3 border-start border-warning border-4 bg-light rounded-end">
+          <p class="fs-5 mb-0">
+            "Dhritarashtra said: O Sanjaya, assembled together on the holy field of Kurukshetra, eager to fight, what did my sons and the sons of Pandu do?"
+          </p>
+        </blockquote>
+      </div>
+
+      <!-- Hindi Translation -->
+      <div class="my-4">
+        <h4 class="fw-bold text-orange mb-2"><i class="bi bi-chat-quote me-2"></i> हिन्दी अनुवाद</h4>
+        <blockquote class="blockquote p-3 border-start border-warning border-4 bg-light rounded-end">
+          <p class="fs-5 mb-0">
+            "धृतराष्ट्र ने कहा: हे संजय! धर्मभूमि कुरुक्षेत्र में युद्ध की इच्छा से एकत्र हुए मेरे पुत्रों तथा पाण्डु के पुत्रों ने क्या किया?"
+          </p>
+        </blockquote>
+      </div>
+
+      <!-- Commentary -->
+      <div class="my-4">
+        <h4 class="fw-bold text-orange mb-3"><i class="bi bi-journal-text me-2"></i> Spiritual & Psychological Commentary</h4>
+        <div class="text-secondary lh-lg">
+          <p>
+            The very first word of the Bhagavad Gita is <strong>Dharma</strong>, and its final word in Chapter 18 Verse 78 is <strong>Mama</strong>. Taken together, the message of the entire text is <em>Mama Dharma</em>—"My sacred life duty."
+          </p>
+          <p>
+            Notice the psychological bias in Dhritarashtra's question: he asks what <em>"my people"</em> (mamakah) and the <em>"sons of Pandu"</em> did. Although Pandu was his own brother and his sons were his nephews, Dhritarashtra's blinding possessiveness created a toxic psychological divide. He feared that the sacred influence of <em>Dharma-kshetra</em> (Kurukshetra) would purify his sons' minds or cause them to surrender their unjust claims to the throne.
+          </p>
+          <p>
+            <strong>Allegorical Meaning:</strong> Kurukshetra is also our own human heart and mind. The Kauravas represent the innumerable demonic impulses, selfish desires, and anxieties within us; the Pandavas represent the divine virtues of truth, devotion, and courage. The Bhagavad Gita is the song that empowers the divine within us to triumph over the ego.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ask Gita AI about this verse -->
+      <div class="p-4 rounded-4 mt-5 d-flex justify-content-between align-items-center flex-wrap gap-3 warm-cta-box">
+        <div>
+          <h5 class="fw-bold mb-1">Have questions about Verse 1.1?</h5>
+          <p class="small text-secondary mb-0">Ask Gita AI for philosophical cross-references and historical context.</p>
+        </div>
+        <a href="GitaAi.html?q=Explain%20the%20deep%20meaning%20of%20Bhagavad%20Gita%201.1" class="btn btn-dark">
+          Ask Gita AI About BG 1.1 <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0 rounded-4">
+        <div class="modal-header border-bottom px-4 pt-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-0 fs-5"><i class="bi bi-search text-orange"></i></span>
+            <input type="text" class="form-control border-0 fs-5" id="modalSearchField" placeholder="Search..." />
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" style="max-height: 480px; overflow-y: auto;">
+          <div id="searchResultsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container text-center small text-secondary">
+      <div class="mb-3">
+        <a href="index.html" class="mx-2 text-secondary">Home</a>
+        <a href="chapters.html" class="mx-2 text-secondary">Chapters</a>
+        <a href="quote.html" class="mx-2 text-secondary">Quotes</a>
+        <a href="aboutGita.html" class="mx-2 text-secondary">About</a>
+        <a href="GitaAi.html" class="mx-2 text-secondary">Gita AI</a>
+        <a href="Donate.html" class="mx-2 text-secondary">Donate</a>
+        <a href="contact.html" class="mx-2 text-secondary">Contact</a>
+      </div>
+      <div>&copy; 2026 Ved Vyas Foundation. Dedicated to Sanatana Dharma. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gita-data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+

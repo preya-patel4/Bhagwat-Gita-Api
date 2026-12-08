@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All 18 Chapters — Bhagavad Gita Canon</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="py-1 px-3 bg-dark text-white d-flex justify-content-between align-items-center flex-wrap small">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark fw-bold">ॐ श्रीपरमात्मने नमः</span>
+      <span class="d-none d-md-inline text-light">Bhagavad Gita Chapters Directory</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-warning py-0 px-2 ambient-sound-toggle">
+        <i class="bi bi-music-note-beamed"></i> Play Om Drone
+      </button>
+      <button class="btn btn-sm text-white py-0 px-2 theme-toggle-btn" title="Toggle Dark/Light Mode">
+        <i class="bi bi-moon-stars-fill theme-toggle-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+    <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-xl custom-navbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand" href="index.html">
+        <span class="om-icon">ॐ</span>
+        <span>Bhagavad Gita</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+        <ul class="navbar-nav mb-2 mb-xl-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="chapters.html" id="chaptersDropdown" data-bs-toggle="dropdown">
+              <i class="bi bi-book"></i>
+              <span>Chapters</span>
+            </a>
+            <ul class="dropdown-menu navbar-chapters-dropdown shadow-lg border-0" style="max-height: 400px; overflow-y: auto; min-width: 280px;"></ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="chapters.html"><i class="bi bi-grid-3x3-gap"></i><span>All Chapters</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="quote.html"><i class="bi bi-quote"></i><span>Quotes</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutGita.html"><i class="bi bi-info-circle"></i><span>About Gita</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="GitaAi.html"><i class="bi bi-stars text-warning"></i><span>Gita AI</span><span class="badge-ai-pill">AI</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="Donate.html"><i class="bi bi-heart-fill text-danger"></i><span>Donate</span></a></li>
+        </ul>
+
+        <div class="navbar-controls-right">
+          <div class="navbar-search-wrapper">
+            <i class="bi bi-search search-icon-inside"></i>
+            <input class="form-control global-search-input" type="search" placeholder="Search verses or topics..." readonly style="cursor: pointer;" />
+          </div>
+          <a href="GitaAi.html" class="btn-ask-krishna">
+            <i class="bi bi-chat-quote-fill"></i>
+            <span>Ask Krishna</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <div class="container my-4">
+    <div class="p-5 rounded-4 text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, #2e1065, #4c1d95, #c2410c); color: #fff;">
+      <span class="badge bg-warning text-dark fw-bold mb-2 text-uppercase">The 18 Divine Treatises</span>
+      <h1 class="display-5 fw-bold mb-3">Bhagavad Gita — The Complete 18 Chapters</h1>
+      <p class="fs-5 max-w-700 mx-auto text-light opacity-90 mb-4" style="max-width: 750px;">
+        Spanning 700 verses in the Bhishma Parva of the Mahabharata, the Gita is grouped into three pentads of six chapters each: Karma Yoga (Action), Bhakti Yoga (Devotion), and Jnana Yoga (Knowledge).
+      </p>
+      <!-- Filter buttons -->
+      <div class="d-flex justify-content-center flex-wrap gap-2">
+        <button class="yoga-filter-tab active bg-white text-dark border-0" data-filter="all">All 18 Chapters</button>
+        <button class="yoga-filter-tab bg-white text-dark border-0" data-filter="Karma Yoga">Karma Yoga (Ch 1-6)</button>
+        <button class="yoga-filter-tab bg-white text-dark border-0" data-filter="Bhakti Yoga">Bhakti Yoga (Ch 7-12)</button>
+        <button class="yoga-filter-tab bg-white text-dark border-0" data-filter="Jnana Yoga">Jnana Yoga (Ch 13-18)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapters Grid -->
+  <div class="container my-5">
+    <div class="row g-4" id="allChaptersGrid">
+      <!-- Populated dynamically via JS below -->
+    </div>
+  </div>
+
+  <!-- Global Search Modal -->
+  <div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0 rounded-4">
+        <div class="modal-header border-bottom px-4 pt-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-0 fs-5"><i class="bi bi-search text-orange"></i></span>
+            <input type="text" class="form-control border-0 fs-5" id="modalSearchField" placeholder="Search chapters, verses, or keywords..." />
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" style="max-height: 480px; overflow-y: auto;">
+          <div id="searchResultsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Footer -->
+  <footer class="site-footer">
+    <div class="container text-center small text-secondary">
+      <div class="mb-3">
+        <a href="index.html" class="mx-2 text-secondary">Home</a>
+        <a href="chapters.html" class="mx-2 text-secondary">Chapters</a>
+        <a href="quote.html" class="mx-2 text-secondary">Quotes</a>
+        <a href="aboutGita.html" class="mx-2 text-secondary">About</a>
+        <a href="GitaAi.html" class="mx-2 text-secondary">Gita AI</a>
+        <a href="blog.html" class="mx-2 text-secondary">Blog</a>
+        <a href="api.html" class="mx-2 text-secondary">API</a>
+        <a href="Donate.html" class="mx-2 text-secondary">Donate</a>
+        <a href="contact.html" class="mx-2 text-secondary">Contact</a>
+      </div>
+      <div>&copy; 2026 Ved Vyas Foundation. Dedicated to Sanatana Dharma. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gita-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderChaptersList('all');
+
+      const tabs = document.querySelectorAll('.yoga-filter-tab');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          const filter = tab.getAttribute('data-filter');
+          renderChaptersList(filter);
+        });
+      });
+    });
+
+    function renderChaptersList(filter) {
+      const grid = document.getElementById('allChaptersGrid');
+      if (!grid || !window.GITA_DATA) return;
+
+      grid.innerHTML = '';
+      const list = filter === 'all' 
+        ? window.GITA_DATA.chapters 
+        : window.GITA_DATA.chapters.filter(c => c.category === filter);
+
+      list.forEach(ch => {
+        const col = document.createElement('div');
+        col.className = 'col-12 col-md-6 col-lg-4';
+        col.innerHTML = `
+          <div class="chapter-card-premium">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="ch-number">Chapter ${ch.number}</span>
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">${ch.category}</span>
+              </div>
+              <h3 class="mb-1">${ch.name}</h3>
+              <div class="sanskrit-text text-orange small mb-2">${ch.sanskrit} • ${ch.translation}</div>
+              <p class="ch-desc">${ch.summary}</p>
+              <div class="p-2 bg-light rounded small mb-3 border">
+                <strong>Core Essence:</strong> ${ch.key_teachings}
+              </div>
+            </div>
+            <div class="chapter-meta-footer">
+              <span><i class="bi bi-list-ul me-1"></i> ${ch.verses_count} Verses</span>
+              <a href="${ch.slug}" class="btn btn-sm btn-saffron text-white">Read Chapter <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(col);
+      });
+    }
+  </script>
+</body>
+</html>
+

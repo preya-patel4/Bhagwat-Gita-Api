@@ -1,0 +1,269 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Immortal Quotes — Bhagavad Gita Wisdom</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="py-1 px-3 bg-dark text-white d-flex justify-content-between align-items-center flex-wrap small">
+    <div class="d-flex align-items-center gap-2">
+      <span class="badge bg-warning text-dark fw-bold">ॐ श्रीपरमात्मने नमः</span>
+      <span class="d-none d-md-inline text-light">Sacred Words of Lord Sri Krishna</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm btn-outline-warning py-0 px-2 ambient-sound-toggle">
+        <i class="bi bi-music-note-beamed"></i> Play Om Drone
+      </button>
+      <button class="btn btn-sm text-white py-0 px-2 theme-toggle-btn" title="Toggle Dark/Light Mode">
+        <i class="bi bi-moon-stars-fill theme-toggle-icon"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+    <!-- Main Navbar -->
+  <nav class="navbar navbar-expand-xl custom-navbar sticky-top">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand" href="index.html">
+        <span class="om-icon">ॐ</span>
+        <span>Bhagavad Gita</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="mainNavbar">
+        <ul class="navbar-nav mb-2 mb-xl-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="chapters.html" id="chaptersDropdown" data-bs-toggle="dropdown">
+              <i class="bi bi-book"></i>
+              <span>Chapters</span>
+            </a>
+            <ul class="dropdown-menu navbar-chapters-dropdown shadow-lg border-0" style="max-height: 400px; overflow-y: auto; min-width: 280px;"></ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="chapters.html"><i class="bi bi-grid-3x3-gap"></i><span>All Chapters</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="quote.html"><i class="bi bi-quote"></i><span>Quotes</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="aboutGita.html"><i class="bi bi-info-circle"></i><span>About Gita</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="GitaAi.html"><i class="bi bi-stars text-warning"></i><span>Gita AI</span><span class="badge-ai-pill">AI</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="Donate.html"><i class="bi bi-heart-fill text-danger"></i><span>Donate</span></a></li>
+        </ul>
+
+        <div class="navbar-controls-right">
+          <div class="navbar-search-wrapper">
+            <i class="bi bi-search search-icon-inside"></i>
+            <input class="form-control global-search-input" type="search" placeholder="Search verses or topics..." readonly style="cursor: pointer;" />
+          </div>
+          <a href="GitaAi.html" class="btn-ask-krishna">
+            <i class="bi bi-chat-quote-fill"></i>
+            <span>Ask Krishna</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <div class="container my-4">
+    <div class="p-5 rounded-4 text-center position-relative overflow-hidden" style="background: linear-gradient(135deg, #9a3412, #c2410c, #ea580c); color: #fff;">
+      <span class="badge bg-warning text-dark fw-bold mb-2 text-uppercase">Spiritual Spark</span>
+      <h1 class="display-5 fw-bold mb-3">Bhagavad Gita Wisdom & Quotes</h1>
+      <p class="fs-5 max-w-700 mx-auto text-light opacity-90 mb-4" style="max-width: 700px;">
+        Timeless aphorisms spoken by Lord Krishna to vanquish fear, dispel doubt, and awaken divine consciousness.
+      </p>
+      <button class="btn btn-light fw-bold px-4 py-2 rounded-pill shadow-sm" onclick="generateRandomQuote()">
+        <i class="bi bi-arrow-repeat me-1"></i> Generate New Inspiring Quote
+      </button>
+    </div>
+  </div>
+
+  <!-- Featured Interactive Quote Box -->
+  <div class="container my-5">
+    <div class="quote-hero-box shadow-lg" id="featuredQuoteBox">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="badge bg-warning text-dark px-3 py-2 fw-bold" id="featuredQuoteCategory">Duty & Action</span>
+        <div class="d-flex gap-2">
+          <button class="btn-chant-audio" id="quoteAudioBtn" title="Listen Audio">
+            <i class="bi bi-volume-up-fill"></i>
+          </button>
+          <button class="btn-chant-audio" id="quoteCopyBtn" title="Copy Quote">
+            <i class="bi bi-clipboard-check-fill"></i>
+          </button>
+          <button class="btn-chant-audio" id="quoteShareBtn" title="Share Quote">
+            <i class="bi bi-share-fill"></i>
+          </button>
+        </div>
+      </div>
+      <blockquote class="my-4">
+        <h2 class="display-6 fw-bold lh-base" id="featuredQuoteText">
+          "You have a right to perform your prescribed duty, but never to the fruits of action."
+        </h2>
+      </blockquote>
+      <div class="fs-5 text-orange fw-bold" id="featuredQuoteSource">
+        — Lord Sri Krishna (Bhagavad Gita 2.47)
+      </div>
+    </div>
+  </div>
+
+  <!-- Quote Categories & Filterable Collection -->
+  <div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+      <div>
+        <h3 class="fw-bold mb-1">Browse Quotes by Life Theme</h3>
+        <p class="text-secondary mb-0">Select a theme to explore profound spiritual maxims:</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2" id="quoteCategoryPills">
+        <!-- Filter pills populated dynamically -->
+      </div>
+    </div>
+
+    <div class="row g-4" id="quotesCollectionGrid">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content shadow-lg border-0 rounded-4">
+        <div class="modal-header border-bottom px-4 pt-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-0 fs-5"><i class="bi bi-search text-orange"></i></span>
+            <input type="text" class="form-control border-0 fs-5" id="modalSearchField" placeholder="Search wisdom quotes..." />
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" style="max-height: 480px; overflow-y: auto;">
+          <div id="searchResultsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container text-center small text-secondary">
+      <div class="mb-3">
+        <a href="index.html" class="mx-2 text-secondary">Home</a>
+        <a href="chapters.html" class="mx-2 text-secondary">Chapters</a>
+        <a href="quote.html" class="mx-2 text-secondary">Quotes</a>
+        <a href="aboutGita.html" class="mx-2 text-secondary">About</a>
+        <a href="GitaAi.html" class="mx-2 text-secondary">Gita AI</a>
+        <a href="Donate.html" class="mx-2 text-secondary">Donate</a>
+        <a href="contact.html" class="mx-2 text-secondary">Contact</a>
+      </div>
+      <div>&copy; 2026 Ved Vyas Foundation. Dedicated to Sanatana Dharma. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gita-data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    let currentQuoteIndex = 0;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initQuotesPage();
+    });
+
+    function initQuotesPage() {
+      if (!window.GITA_DATA || !window.GITA_DATA.quotes) return;
+
+      generateRandomQuote();
+      renderCategoryPills();
+      renderQuotesGrid('all');
+
+      document.getElementById('quoteAudioBtn').onclick = () => {
+        const q = window.GITA_DATA.quotes[currentQuoteIndex];
+        speakText(`${q.text} Spoken by ${q.source}`);
+      };
+
+      document.getElementById('quoteCopyBtn').onclick = () => {
+        const q = window.GITA_DATA.quotes[currentQuoteIndex];
+        navigator.clipboard.writeText(`"${q.text}"\n— ${q.source}`);
+        showToast('Quote copied to clipboard! 📋');
+      };
+
+      document.getElementById('quoteShareBtn').onclick = () => {
+        const q = window.GITA_DATA.quotes[currentQuoteIndex];
+        shareVerse(q.source, `"${q.text}"\n— ${q.source}`);
+      };
+    }
+
+    function generateRandomQuote() {
+      const quotes = window.GITA_DATA.quotes;
+      const idx = Math.floor(Math.random() * quotes.length);
+      currentQuoteIndex = idx;
+      const q = quotes[idx];
+
+      const box = document.getElementById('featuredQuoteBox');
+      box.style.animation = 'none';
+      box.offsetHeight; // trigger reflow
+      box.style.animation = 'fadeIn 0.4s ease';
+
+      document.getElementById('featuredQuoteText').innerText = `"${q.text}"`;
+      document.getElementById('featuredQuoteSource').innerText = `— ${q.source}`;
+      document.getElementById('featuredQuoteCategory').innerText = q.category;
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('quoteCategoryPills');
+      const categories = ['all', ...new Set(window.GITA_DATA.quotes.map(q => q.category))];
+
+      container.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = `btn btn-sm rounded-pill px-3 ${cat === 'all' ? 'btn-warning fw-bold' : 'btn-outline-secondary'}`;
+        btn.innerText = cat === 'all' ? 'All Quotes' : cat;
+        btn.onclick = () => {
+          container.querySelectorAll('button').forEach(b => {
+            b.className = 'btn btn-sm rounded-pill px-3 btn-outline-secondary';
+          });
+          btn.className = 'btn btn-sm rounded-pill px-3 btn-warning fw-bold';
+          renderQuotesGrid(cat);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQuotesGrid(cat) {
+      const grid = document.getElementById('quotesCollectionGrid');
+      grid.innerHTML = '';
+
+      const list = cat === 'all' 
+        ? window.GITA_DATA.quotes 
+        : window.GITA_DATA.quotes.filter(q => q.category === cat);
+
+      list.forEach((q, i) => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6 col-lg-4';
+        col.innerHTML = `
+          <div class="card h-100 p-4 border shadow-sm rounded-4" style="background: var(--bg-card);">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">${q.category}</span>
+              <button class="btn btn-sm btn-link text-orange p-0" onclick="speakText('${q.text.replace(/'/g, "\\'")}')" title="Listen">
+                <i class="bi bi-volume-up fs-5"></i>
+              </button>
+            </div>
+            <p class="fs-5 fst-italic mb-3 lh-base">"${q.text}"</p>
+            <div class="mt-auto d-flex justify-content-between align-items-center border-top pt-2">
+              <span class="fw-bold text-orange small">${q.source}</span>
+              <button class="btn btn-sm btn-outline-secondary" onclick="shareVerse('${q.source}', '${q.text.replace(/'/g, "\\'")}')">
+                <i class="bi bi-share"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(col);
+      });
+    }
+  </script>
+</body>
+</html>
+
